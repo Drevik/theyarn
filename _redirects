@@ -1,0 +1,15 @@
+# Cloudflare Pages 301 Redirects — The Yarn v2 Cleanup
+/best-camping-chairs-beginners /best-camping-chairs/ 301
+/best-camping-chairs-beginners/* /best-camping-chairs/ 301
+/best-hiking-backpacks /best-hiking-backpacks-beginners/ 301
+/best-hiking-backpacks/* /best-hiking-backpacks-beginners/ 301
+/best-japanese-knives-for-home-cooks /best-japanese-knives-for-home-cooks-tojiro-mac-shun-budget-picks/ 301
+/best-japanese-knives-for-home-cooks/* /best-japanese-knives-for-home-cooks-tojiro-mac-shun-budget-picks/ 301
+/best-massage-guns-recovery /best-massage-guns-for-recovery/ 301
+/best-massage-guns-recovery/* /best-massage-guns-for-recovery/ 301
+/best-trail-running-shoes-beginners /best-trail-running-shoes-for-beginners/ 301
+/best-trail-running-shoes-beginners/* /best-trail-running-shoes-for-beginners/ 301
+/best-yoga-mats-for-beginners-gaiam-iuga-eco /best-yoga-mats/ 301
+/best-yoga-mats-for-beginners-gaiam-iuga-eco/* /best-yoga-mats/ 301
+/best-yoga-mats-for-home-practice /best-yoga-mats/ 301
+/best-yoga-mats-for-home-practice/* /best-yoga-mats/ 301

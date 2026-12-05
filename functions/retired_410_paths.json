@@ -185,6 +185,7 @@
   "gone_prefixes": [
     "inbox",
     "inbox-built",
+    "novel",
     "review-queue"
   ]
 }

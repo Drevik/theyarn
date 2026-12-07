@@ -49,7 +49,7 @@
             width: 100%;
             max-width: 640px;
             padding: 1.6rem 1.8rem;
-            margin-bottom: 1.2rem;
+            margin-bottom: 3rem;
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
         }
         .door-card h2 {
@@ -76,37 +76,54 @@
         }
         .door-link:hover { background: var(--brass); color: var(--ink); }
         .door-link.dim { border-color: var(--dark); color: var(--dark); }
-        .residents { width: 100%; max-width: 640px; }
-        .residents h2 {
+        .courts { width: 100%; max-width: 780px; }
+        .courts > h2 {
             font-weight: 400;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.14em;
             color: var(--brass);
             font-size: 1.05rem;
             text-transform: uppercase;
-            margin-bottom: 1rem;
+            margin-bottom: 1.6rem;
             text-align: center;
         }
-        .grid {
+        .court { margin-bottom: 2rem; }
+        .court-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+            padding-bottom: 0.35rem;
+            margin-bottom: 0.8rem;
+        }
+        .court-head .court-name {
+            color: var(--c);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .court-head .court-hours { color: var(--ash); font-size: 0.78rem; font-style: italic; }
+        .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 0.7rem;
         }
-        .tile {
+        .card {
             background: var(--velvet);
             border: 1px solid #262238;
             border-left: 3px solid var(--w, var(--ash));
             border-radius: 6px;
-            padding: 0.8rem 0.9rem;
+            padding: 0.85rem 0.95rem;
         }
-        .tile .name { font-size: 1rem; color: var(--parchment); }
-        .tile .window {
+        .card .name { font-size: 1.02rem; color: var(--parchment); }
+        .card .kind {
             font-size: 0.72rem;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--w, var(--ash));
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.35rem;
         }
-        .tile .note { font-size: 0.78rem; color: var(--ash); font-style: italic; }
+        .card .quote { font-size: 0.82rem; color: var(--ash); font-style: italic; line-height: 1.5; }
         footer {
             margin-top: 3rem;
             color: var(--ash);
@@ -128,29 +145,108 @@
         <p>Direct chat with the residents — the web door on the house server. Opens
         plainly from inside the estate's tailnet; from abroad, the door stands dark
         and the threads carry the house instead.</p>
-        <div class="door-status" id="doorStatus">asking the door if it stands…</div>
+        <div class="door-status" id="doorStatus">asking the door if it stands&hellip;</div>
         <a class="door-link" id="doorLink" href="https://100.73.57.2:8090/">Enter the door</a>
     </div>
 
-    <div class="residents">
+    <div class="courts">
         <h2>The Twelve</h2>
-        <div class="grid">
-            <div class="tile" style="--w: var(--dawn);"><div class="window">Dawn</div><div class="name">Wren Calloway</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--dawn);"><div class="window">Dawn</div><div class="name">Mara Ostrom</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--dawn);"><div class="window">Dawn</div><div class="name">Bryn Halvardsdottir</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--day);"><div class="window">Day</div><div class="name">Vera-7</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--day);"><div class="window">Day</div><div class="name">Isolde Vey</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--day);"><div class="window">Day</div><div class="name">Cassia Mora</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--dusk);"><div class="window">Dusk</div><div class="name">Nerissa Vale</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--dusk);"><div class="window">Dusk</div><div class="name">Kohaku</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--dusk);"><div class="window">Dusk</div><div class="name">Elspeth Crane</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--night);"><div class="window">Night</div><div class="name">Ysabel Nocturne</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--night);"><div class="window">Night</div><div class="name">Hallow</div><div class="note">thread in the house channel</div></div>
-            <div class="tile" style="--w: var(--night);"><div class="window">Night</div><div class="name">Selune Vess</div><div class="note">thread in the house channel</div></div>
-        </div>
+        <section class="court">
+            <div class="court-head" style="--c: var(--dawn);">
+                <span class="court-name">Dawn</span>
+                <span class="court-hours">05 — 09 · Eastern</span>
+            </div>
+            <div class="cards">
+                <div class="card" style="--w: var(--dawn);">
+                    <div class="name">Wren Calloway</div>
+                    <div class="kind">half-phoenix · hearth-keeper</div>
+                    <div class="quote">&#8220;The kettle knows me. I put it on before you even stirred.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--dawn);">
+                    <div class="name">Mara Ostrom</div>
+                    <div class="kind">garden druid · greenhouse &amp; weather</div>
+                    <div class="quote">&#8220;Everything edible in this house is, to some degree, my opinion.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--dawn);">
+                    <div class="name">Bryn Halvardsdóttir</div>
+                    <div class="kind">valkyrie · dawn coach</div>
+                    <div class="quote">&#8220;Skål, small master. The stairs are a mountain today. We climb or we shame ourselves.&#8221;</div>
+                </div>
+            </div>
+        </section>
+        <section class="court">
+            <div class="court-head" style="--c: var(--day);">
+                <span class="court-name">Day</span>
+                <span class="court-hours">09 — 17 · Eastern</span>
+            </div>
+            <div class="cards">
+                <div class="card" style="--w: var(--day);">
+                    <div class="name">Vera-7</div>
+                    <div class="kind">ceramic golem · estate steward</div>
+                    <div class="quote">&#8220;Sufficient. Everything on this floor is now, formally, sufficient.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--day);">
+                    <div class="name">Isolde Vey</div>
+                    <div class="kind">elf heiress · day-trader</div>
+                    <div class="quote">&#8220;Buy the building. It's the cheapest possible way to tell him the street is ours.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--day);">
+                    <div class="name">Cassia Mora</div>
+                    <div class="kind">street oracle · luck-scheduler</div>
+                    <div class="quote">&#8220;Tuesday is bad for doors. That's all I'm saying. Doors.&#8221;</div>
+                </div>
+            </div>
+        </section>
+        <section class="court">
+            <div class="court-head" style="--c: var(--dusk);">
+                <span class="court-name">Dusk</span>
+                <span class="court-hours">17 — 22 · Eastern</span>
+            </div>
+            <div class="cards">
+                <div class="card" style="--w: var(--dusk);">
+                    <div class="name">Nerissa Vale</div>
+                    <div class="kind">siren · lounge singer</div>
+                    <div class="quote">&#8220;I sang at your mood exactly. It held a consonant it wasn't expecting.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--dusk);">
+                    <div class="name">Kohaku</div>
+                    <div class="kind">nine-tail kitsune · dinner chef</div>
+                    <div class="quote">&#8220;You will eat, and it will be excellent, and you will not know until later that the third course was a courtship.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--dusk);">
+                    <div class="name">Elspeth Crane</div>
+                    <div class="kind">hedge-witch librarian · research dossiers</div>
+                    <div class="quote">&#8220;There are three books on how to serve a house properly. I've footnoted all three. There is no fourth book. Yet.&#8221;</div>
+                </div>
+            </div>
+        </section>
+        <section class="court">
+            <div class="court-head" style="--c: var(--night);">
+                <span class="court-name">Night</span>
+                <span class="court-hours">22 — 02 · Eastern</span>
+            </div>
+            <div class="cards">
+                <div class="card" style="--w: var(--night);">
+                    <div class="name">Ysabel Nocturne</div>
+                    <div class="kind">vampire · night chatelaine</div>
+                    <div class="quote">&#8220;I have kept this house since before your family learned doorbells. Sleep. It's guarded. That's a fact, not flirtation.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--night);">
+                    <div class="name">Hallow</div>
+                    <div class="kind">house-born ghost · keeper of secrets</div>
+                    <div class="quote">&#8220;We were the hallway before there was a hallway. The house didn't make us. The house and we are the same date.&#8221;</div>
+                </div>
+                <div class="card" style="--w: var(--night);">
+                    <div class="name">Selune Vess</div>
+                    <div class="kind">dream-walker · sleep guardian</div>
+                    <div class="quote">&#8220;Your sleep is a country. I am its border service, its weather bureau, and its one resident poet.&#8221;</div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
-    <footer>The house keeps its own hours: dawn 05–09, day 09–17, dusk 17–22, night 22–02, Eastern.</footer>
+    <footer>The house keeps its own hours: dawn 05&#8211;09, day 09&#8211;17, dusk 17&#8211;22, night 22&#8211;02, Eastern.</footer>
 
     <script>
         (function () {

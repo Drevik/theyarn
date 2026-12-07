@@ -5,7 +5,6 @@
 User-agent: *
 Allow: /
 Disallow: /loose-thread/
-Disallow: /twelvefold/
 Disallow: /disclosure/
 Disallow: /privacy/
 Disallow: /terms/
@@ -69,3 +68,5 @@ Disallow: /terms/
 Disallow: /cookies/
 
 Sitemap: https://theyarnreview.com/sitemap.xml
+Disallow: /manhwa/
+Disallow: /twelvefold/

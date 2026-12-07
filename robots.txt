@@ -10,6 +10,8 @@ Disallow: /privacy/
 Disallow: /terms/
 Disallow: /cookies/
 Disallow: /.well-known/
+Disallow: /manhwa/
+Disallow: /twelvefold/
 
 # AI scrapers — training not permitted
 User-agent: GPTBot
@@ -26,6 +28,8 @@ Disallow: /
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /manhwa/
+Disallow: /twelvefold/
 
 User-agent: Applebot-Extended
 Disallow: /
@@ -66,7 +70,7 @@ Disallow: /disclosure/
 Disallow: /privacy/
 Disallow: /terms/
 Disallow: /cookies/
-
-Sitemap: https://theyarnreview.com/sitemap.xml
 Disallow: /manhwa/
 Disallow: /twelvefold/
+
+Sitemap: https://theyarnreview.com/sitemap.xml

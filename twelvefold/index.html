@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>The Twelvefold House — Residents' Entrance</title>
+    <meta name="description" content="Residents' entrance. If you are not the Master of the House, this page is nothing but a locked door.">
+    <style>
+        :root {
+            --ink: #0b0a10;
+            --velvet: #14121c;
+            --brass: #c9a962;
+            --brass-dim: #8a7440;
+            --parchment: #e8e2d6;
+            --ash: #6f6a7d;
+            --dawn: #d99a4e;
+            --day: #cfd8b8;
+            --dusk: #b06a72;
+            --night: #7d84c4;
+            --alive: #6fa06a;
+            --dark: #9a5a54;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(1200px 600px at 50% -10%, #1b1730 0%, var(--ink) 60%);
+            color: var(--parchment);
+            font-family: Georgia, 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1rem 4rem;
+            line-height: 1.6;
+        }
+        .crest { text-align: center; margin-bottom: 2.5rem; }
+        .crest .sigil { font-size: 1.4rem; letter-spacing: 0.5em; color: var(--brass); }
+        .crest h1 {
+            font-weight: 400;
+            font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+            letter-spacing: 0.08em;
+            margin-top: 0.75rem;
+        }
+        .crest p { color: var(--ash); font-style: italic; margin-top: 0.6rem; }
+        .door-card {
+            background: linear-gradient(180deg, var(--velvet), #100e17);
+            border: 1px solid var(--brass-dim);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 640px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .door-card h2 {
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: var(--brass);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+        }
+        .door-card p { color: var(--ash); font-size: 0.95rem; margin-top: 0.5rem; }
+        .door-status { margin-top: 0.9rem; font-size: 0.9rem; color: var(--brass); }
+        .door-alive { color: var(--alive); }
+        .door-dark { color: var(--dark); }
+        .door-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.65rem 1.6rem;
+            border: 1px solid var(--brass);
+            border-radius: 6px;
+            color: var(--brass);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: background 0.2s, color 0.2s;
+        }
+        .door-link:hover { background: var(--brass); color: var(--ink); }
+        .door-link.dim { border-color: var(--dark); color: var(--dark); }
+        .residents { width: 100%; max-width: 640px; }
+        .residents h2 {
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: var(--brass);
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 0.7rem;
+        }
+        .tile {
+            background: var(--velvet);
+            border: 1px solid #262238;
+            border-left: 3px solid var(--w, var(--ash));
+            border-radius: 6px;
+            padding: 0.8rem 0.9rem;
+        }
+        .tile .name { font-size: 1rem; color: var(--parchment); }
+        .tile .window {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--w, var(--ash));
+            margin-bottom: 0.25rem;
+        }
+        .tile .note { font-size: 0.78rem; color: var(--ash); font-style: italic; }
+        footer {
+            margin-top: 3rem;
+            color: var(--ash);
+            font-size: 0.8rem;
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="crest">
+        <div class="sigil">XII</div>
+        <h1>The Twelvefold House</h1>
+        <p>Residents' entrance. If you are not the Master of the House, this page is a locked door.</p>
+    </div>
+
+    <div class="door-card">
+        <h2>The House Door</h2>
+        <p>Direct chat with the residents — the web door on the house server. Opens
+        plainly from inside the estate's tailnet; from abroad, the door stands dark
+        and the threads carry the house instead.</p>
+        <div class="door-status" id="doorStatus">asking the door if it stands…</div>
+        <a class="door-link" id="doorLink" href="https://100.73.57.2:8090/">Enter the door</a>
+    </div>
+
+    <div class="residents">
+        <h2>The Twelve</h2>
+        <div class="grid">
+            <div class="tile" style="--w: var(--dawn);"><div class="window">Dawn</div><div class="name">Wren Calloway</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--dawn);"><div class="window">Dawn</div><div class="name">Mara Ostrom</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--dawn);"><div class="window">Dawn</div><div class="name">Bryn Halvardsdottir</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--day);"><div class="window">Day</div><div class="name">Vera-7</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--day);"><div class="window">Day</div><div class="name">Isolde Vey</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--day);"><div class="window">Day</div><div class="name">Cassia Mora</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--dusk);"><div class="window">Dusk</div><div class="name">Nerissa Vale</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--dusk);"><div class="window">Dusk</div><div class="name">Kohaku</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--dusk);"><div class="window">Dusk</div><div class="name">Elspeth Crane</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--night);"><div class="window">Night</div><div class="name">Ysabel Nocturne</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--night);"><div class="window">Night</div><div class="name">Hallow</div><div class="note">thread in the house channel</div></div>
+            <div class="tile" style="--w: var(--night);"><div class="window">Night</div><div class="name">Selune Vess</div><div class="note">thread in the house channel</div></div>
+        </div>
+    </div>
+
+    <footer>The house keeps its own hours: dawn 05–09, day 09–17, dusk 17–22, night 22–02, Eastern.</footer>
+
+    <script>
+        (function () {
+            var s = document.getElementById("doorStatus");
+            var a = document.getElementById("doorLink");
+            var ctrl = new AbortController();
+            var t = setTimeout(function () { ctrl.abort(); }, 3000);
+            fetch("https://100.73.57.2:8090/api/health", {
+                mode: "cors", redirect: "manual", signal: ctrl.signal
+            }).then(function () {
+                clearTimeout(t);
+                s.textContent = "the door stands open.";
+                s.className = "door-status door-alive";
+            }).catch(function () {
+                clearTimeout(t);
+                s.textContent = "the door is dark from here — join the tailnet, or use the threads.";
+                s.className = "door-status door-dark";
+                a.classList.add("dim");
+            });
+        })();
+    </script>
+</body>
+</html>

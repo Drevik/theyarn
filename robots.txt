@@ -5,6 +5,7 @@
 User-agent: *
 Allow: /
 Disallow: /loose-thread/
+Disallow: /twelvefold/
 Disallow: /disclosure/
 Disallow: /privacy/
 Disallow: /terms/
